@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Show Man — Dress Like A Showman</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --royal: #2e0239;
+    --gold: #ffd700;
+    --gold-dim: #c9a800;
+    --gold-pale: #fff8cc;
+    --royal-light: #4a0560;
+    --royal-dark: #1a0121;
+    --cream: #fdf6e3;
+    --white: #ffffff;
+    --text-muted: #9b7fa6;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--royal-dark);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4rem;
+    height: 80px;
+    background: rgba(26, 1, 33, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none;
+  }
+  .nav-logo img {
+    width: 52px; height: 52px; border-radius: 50%;
+    border: 2px solid var(--gold);
+    object-fit: cover;
+  }
+  .nav-logo-text {
+    font-family: 'Cinzel', serif;
+    font-size: 14px; font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    line-height: 1.3;
+  }
+  .nav-logo-text span { display: block; font-size: 9px; font-weight: 400; color: var(--text-muted); letter-spacing: 0.3em; }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px; font-weight: 400;
+    color: var(--cream); text-decoration: none;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--royal-dark) !important;
+    padding: 9px 22px;
+    font-weight: 500 !important;
+    letter-spacing: 0.1em !important;
+  }
+  .nav-cta:hover { background: var(--gold-dim); color: var(--royal-dark) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 4rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(46, 2, 57, 0.6) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 30% 60%, rgba(255, 215, 0, 0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-left { position: relative; z-index: 2; }
+  .hero-eyebrow {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px; font-weight: 400;
+    letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(255,215,0,0.3);
+    padding: 6px 16px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+  .hero-title em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+    max-width: 440px;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; align-items: center; }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--royal-dark);
+    padding: 15px 38px;
+    font-family: 'Cinzel', serif;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-dim); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    padding: 14px 30px;
+    font-family: 'Cinzel', serif;
+    font-size: 13px; font-weight: 400;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; justify-content: center; align-items: center;
+  }
+
+  .hero-circle-wrap {
+    position: relative;
+    width: 480px; height: 480px;
+  }
+
+  .hero-ring {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(255,215,0,0.2);
+    animation: spin-slow 30s linear infinite;
+  }
+  .hero-ring::before {
+    content: '';
+    position: absolute; top: -4px; left: 50%;
+    transform: translateX(-50%);
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+  .hero-img-circle {
+    position: absolute; inset: 24px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--royal);
+    box-shadow: 0 0 60px rgba(255,215,0,0.12), 0 0 120px rgba(46,2,57,0.8);
+  }
+  .hero-img-circle img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transform: scale(1.05);
+  }
+
+  .hero-stats {
+    position: absolute; bottom: -20px; left: -30px;
+    background: var(--royal);
+    border: 1px solid rgba(255,215,0,0.2);
+    padding: 18px 24px;
+  }
+  .hero-stats-num {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem; font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-stats-label {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 4px;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-bar {
+    background: var(--gold);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-inner {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-inner span {
+    font-family: 'Cinzel', serif;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--royal-dark);
+    margin: 0 2.5rem;
+  }
+  .marquee-inner span::after { content: ' ✦'; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 7rem 4rem; }
+
+  .section-eyebrow {
+    font-size: 11px; font-weight: 400;
+    letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 600;
+    color: var(--cream);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-style: italic;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 520px;
+  }
+
+  /* ── COLLECTIONS ── */
+  .collections { background: var(--royal-dark); }
+  .collections-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .collections-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 16px;
+  }
+
+  .coll-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--royal);
+    cursor: pointer;
+  }
+
+  .coll-card:first-child {
+    grid-row: 1 / 3;
+    min-height: 580px;
+  }
+
+  .coll-card:not(:first-child) { min-height: 270px; }
+
+  .coll-card-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+    filter: brightness(0.75) saturate(1.1);
+  }
+  .coll-card:hover .coll-card-img { transform: scale(1.04); }
+
+  .coll-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,1,33,0.9) 0%, rgba(26,1,33,0.2) 50%, transparent 100%);
+    padding: 2rem;
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+
+  .coll-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--royal-dark);
+    font-size: 9px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    padding: 4px 10px;
+    margin-bottom: 10px;
+    width: fit-content;
+  }
+
+  .coll-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem; font-weight: 600;
+    color: var(--cream); line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .coll-card:first-child .coll-name { font-size: 2rem; }
+
+  .coll-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem; color: var(--text-muted);
+  }
+
+  .coll-arrow {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    width: 40px; height: 40px;
+    border: 1px solid rgba(255,215,0,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 18px;
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .coll-card:hover .coll-arrow { opacity: 1; }
+
+  /* ── PHILOSOPHY STRIP ── */
+  .philosophy {
+    background: var(--royal);
+    border-top: 1px solid rgba(255,215,0,0.1);
+    border-bottom: 1px solid rgba(255,215,0,0.1);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+  }
+
+  .philosophy-text { padding: 6rem 4rem; }
+  .philosophy-pillars {
+    padding: 6rem 4rem;
+    border-left: 1px solid rgba(255,215,0,0.1);
+    display: flex; flex-direction: column; gap: 2.5rem;
+  }
+
+  .pillar {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+  }
+  .pillar-num {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem; font-weight: 900;
+    color: rgba(255,215,0,0.15);
+    line-height: 1; min-width: 44px;
+  }
+  .pillar-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem; font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .pillar-body {
+    font-size: 14px; color: var(--text-muted); line-height: 1.7;
+  }
+
+  /* ── FEATURED PRODUCTS ── */
+  .products { background: var(--royal-dark); }
+  .products-header { margin-bottom: 3rem; }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .product-card { cursor: pointer; }
+
+  .product-img-wrap {
+    position: relative; overflow: hidden;
+    background: var(--royal);
+    aspect-ratio: 3/4;
+    margin-bottom: 16px;
+  }
+
+  .product-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    filter: brightness(0.9);
+  }
+  .product-card:hover .product-img-wrap img { transform: scale(1.05); }
+
+  .product-badge {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--gold); color: var(--royal-dark);
+    font-size: 9px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 4px 10px;
+  }
+
+  .product-wishlist {
+    position: absolute; top: 14px; right: 14px;
+    width: 36px; height: 36px;
+    background: rgba(26,1,33,0.7);
+    border: 1px solid rgba(255,215,0,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; cursor: pointer;
+    opacity: 0; transition: opacity 0.2s;
+    color: var(--gold);
+  }
+  .product-card:hover .product-wishlist { opacity: 1; }
+
+  .product-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem; font-weight: 400;
+    color: var(--cream); margin-bottom: 6px;
+  }
+
+  .product-meta {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--gold);
+  }
+  .product-sizes {
+    font-size: 11px; letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    background: var(--royal);
+    text-align: center;
+  }
+  .testimonials .section-title { text-align: center; }
+  .testimonials .section-eyebrow { display: block; text-align: center; }
+
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 4rem;
+  }
+
+  .testi-card {
+    background: var(--royal-dark);
+    border: 1px solid rgba(255,215,0,0.1);
+    padding: 2.5rem 2rem;
+    text-align: left;
+    position: relative;
+  }
+
+  .testi-quote-mark {
+    font-family: 'Cinzel', serif;
+    font-size: 4rem; line-height: 0.5;
+    color: rgba(255,215,0,0.15);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem; line-height: 1.8;
+    color: var(--cream); margin-bottom: 1.5rem;
+  }
+
+  .testi-stars { color: var(--gold); font-size: 13px; margin-bottom: 12px; }
+
+  .testi-name {
+    font-family: 'Cinzel', serif;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .testi-role { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    background: var(--gold);
+    padding: 5rem 4rem;
+    text-align: center;
+  }
+
+  .newsletter-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    font-weight: 900;
+    color: var(--royal-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .newsletter-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: rgba(46,2,57,0.6);
+    margin-bottom: 2.5rem;
+  }
+
+  .newsletter-form {
+    display: flex; max-width: 480px;
+    margin: 0 auto; gap: 0;
+  }
+
+  .newsletter-input {
+    flex: 1; padding: 15px 20px;
+    background: var(--royal-dark);
+    border: none; color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px; outline: none;
+  }
+  .newsletter-input::placeholder { color: rgba(253,246,227,0.4); }
+
+  .newsletter-btn {
+    background: var(--royal-dark);
+    color: var(--gold);
+    padding: 15px 28px;
+    border: none; cursor: pointer;
+    font-family: 'Cinzel', serif;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    border-left: 1px solid rgba(255,215,0,0.2);
+    transition: background 0.2s;
+  }
+  .newsletter-btn:hover { background: var(--royal-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--royal-dark);
+    border-top: 1px solid rgba(255,215,0,0.1);
+    padding: 4rem 4rem 2rem;
+  }
+
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 4rem;
+  }
+
+  .footer-brand img {
+    width: 70px; height: 70px;
+    border-radius: 50%; border: 2px solid rgba(255,215,0,0.3);
+    margin-bottom: 1rem;
+  }
+
+  .footer-brand-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+
+  .footer-brand-desc {
+    font-size: 13px; color: var(--text-muted);
+    line-height: 1.7; max-width: 240px;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-socials { display: flex; gap: 12px; }
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,215,0,0.2);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-muted); font-size: 14px; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  .footer-col-title {
+    font-family: 'Cinzel', serif;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    font-size: 13px; color: var(--text-muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--cream); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,215,0,0.08);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 12px; color: var(--text-muted); letter-spacing: 0.05em;
+  }
+
+  .footer-legal { display: flex; gap: 2rem; }
+  .footer-legal a {
+    font-size: 12px; color: var(--text-muted);
+    text-decoration: none; letter-spacing: 0.05em;
+  }
+  .footer-legal a:hover { color: var(--gold); }
+
+  /* ── GOLD DIVIDER ── */
+  .gold-line {
+    width: 60px; height: 2px;
+    background: var(--gold);
+    margin: 1.5rem 0;
+  }
+
+  /* SCROLL FADE */
+  @media (prefers-reduced-motion: no-preference) {
+    .fade-up {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 1100px) {
+    nav { padding: 0 2rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding-top: 100px; }
+    .hero-right { display: none; }
+    section { padding: 4rem 2rem; }
+    .collections-grid { grid-template-columns: 1fr 1fr; }
+    .coll-card:first-child { grid-column: 1 / -1; grid-row: auto; min-height: 380px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .philosophy { grid-template-columns: 1fr; }
+    .philosophy-pillars { border-left: none; border-top: 1px solid rgba(255,215,0,0.1); }
+    .testi-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .collections-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="logo.png" alt="The Show Man logo">
+    <div class="nav-logo-text">
+      The Show Man
+      <span>Dress Like A Showman</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#philosophy">Our Craft</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+    <li><a href="#newsletter" class="nav-cta">Enquire</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">New Collection — The Dark Carnival</div>
+    <h1 class="hero-title">
+      Command<br>Every<br><em>Stage.</em>
+    </h1>
+    <p class="hero-sub">
+      Theatrical fashion for those who live beyond the ordinary.<br>
+      Wearable spectacle. Unapologetic presence.
+    </p>
+    <div class="hero-actions">
+      <a href="#collections" class="btn-primary">Explore Collection</a>
+      <a href="#philosophy" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-circle-wrap">
+      <div class="hero-ring"></div>
+      <div class="hero-img-circle">
+        <img src="logo.png" alt="The Showman">
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stats-num">XII</div>
+        <div class="hero-stats-label">Exclusive Pieces</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar" aria-hidden="true">
+  <div class="marquee-inner">
+    <span>The Show Man</span><span>Dress Like A Showman</span><span>Dark Carnival 2025</span><span>Theatrical Fashion</span><span>Command The Stage</span><span>Limited Editions</span><span>The Show Man</span><span>Dress Like A Showman</span><span>Dark Carnival 2025</span><span>Theatrical Fashion</span><span>Command The Stage</span><span>Limited Editions</span>
+  </div>
+</div>
+
+<!-- COLLECTIONS -->
+<section class="collections" id="collections">
+  <div class="collections-header">
+    <div>
+      <span class="section-eyebrow">Current Season</span>
+      <h2 class="section-title">The Dark Carnival<br>Collection</h2>
+    </div>
+    <a href="#products" class="btn-outline">View All Pieces</a>
+  </div>
+
+  <div class="collections-grid">
+    <div class="coll-card fade-up">
+      <img class="coll-card-img" src="logo.png" alt="The Ringmaster">
+      <div class="coll-card-overlay">
+        <span class="coll-tag">Signature</span>
+        <div class="coll-name">The Ringmaster Coat</div>
+        <div class="coll-desc">Our most commanding piece — theatrical scarlet with hand-burnished brass.</div>
+      </div>
+      <div class="coll-arrow">→</div>
+    </div>
+
+    <div class="coll-card fade-up">
+      <img class="coll-card-img" src="logo.png" alt="Steampunk Ensemble" style="object-position: 20% center;">
+      <div class="coll-card-overlay">
+        <span class="coll-tag">New</span>
+        <div class="coll-name">Shadow Ensemble</div>
+        <div class="coll-desc">Built for mystique.</div>
+      </div>
+      <div class="coll-arrow">→</div>
+    </div>
+
+    <div class="coll-card fade-up">
+      <img class="coll-card-img" src="logo.png" alt="Accessories" style="object-position: 80% center;">
+      <div class="coll-card-overlay">
+        <span class="coll-tag">Accessories</span>
+        <div class="coll-name">Goggles & Props</div>
+        <div class="coll-desc">Every detail tells the story.</div>
+      </div>
+      <div class="coll-arrow">→</div>
+    </div>
+
+    <div class="coll-card fade-up">
+      <img class="coll-card-img" src="logo.png" alt="Cloaks" style="object-position: 30% top;">
+      <div class="coll-card-overlay">
+        <span class="coll-tag">Limited</span>
+        <div class="coll-name">Ceremonial Cloaks</div>
+        <div class="coll-desc">Hooded. Gilded. Legendary.</div>
+      </div>
+      <div class="coll-arrow">→</div>
+    </div>
+
+    <div class="coll-card fade-up">
+      <img class="coll-card-img" src="logo.png" alt="Footwear" style="object-position: 60% bottom;">
+      <div class="coll-card-overlay">
+        <span class="coll-tag">Footwear</span>
+        <div class="coll-name">Stage Boots</div>
+        <div class="coll-desc">Ground yourself in theatre.</div>
+      </div>
+      <div class="coll-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="philosophy">
+  <div class="philosophy-text">
+    <span class="section-eyebrow">Our Craft</span>
+    <h2 class="section-title">Fashion Is Performance.<br>Wear Your Character.</h2>
+    <div class="gold-line"></div>
+    <p class="section-body">
+      Every piece from The Show Man is designed with a single conviction: clothing is not merely worn — it is inhabited. We draw from the grand theatrical traditions of the circus, the carnival, and the stage to create garments that demand attention and reward closer inspection.
+    </p>
+  </div>
+  <div class="philosophy-pillars">
+    <div class="pillar fade-up">
+      <div class="pillar-num">01</div>
+      <div>
+        <div class="pillar-title">Theatrical Craftsmanship</div>
+        <p class="pillar-body">Each garment is hand-finished by artisans who treat fabric as a stage and every seam as a scene.</p>
+      </div>
+    </div>
+    <div class="pillar fade-up">
+      <div class="pillar-num">02</div>
+      <div>
+        <div class="pillar-title">Limited Production</div>
+        <p class="pillar-body">We release collections in deliberately small runs — your costume remains yours alone.</p>
+      </div>
+    </div>
+    <div class="pillar fade-up">
+      <div class="pillar-num">03</div>
+      <div>
+        <div class="pillar-title">Dark Romanticism</div>
+        <p class="pillar-body">Our aesthetic lives at the intersection of gothic heritage, steampunk invention, and circus grandeur.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header">
+    <span class="section-eyebrow">Featured Pieces</span>
+    <h2 class="section-title">Dress For The Stage</h2>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="logo.png" alt="Crimson Conductor Coat">
+        <span class="product-badge">Bestseller</span>
+        <div class="product-wishlist">♡</div>
+      </div>
+      <div class="product-name">Crimson Conductor Coat</div>
+      <div class="product-meta">
+        <span class="product-price">₹18,500</span>
+        <span class="product-sizes">S · M · L · XL</span>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="logo.png" alt="Obsidian Hood Cloak" style="object-position: 40% top;">
+        <span class="product-badge">New</span>
+        <div class="product-wishlist">♡</div>
+      </div>
+      <div class="product-name">Obsidian Hood Cloak</div>
+      <div class="product-meta">
+        <span class="product-price">₹14,200</span>
+        <span class="product-sizes">One Size</span>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="logo.png" alt="Brass Aviator Goggles" style="object-position: 60% center;">
+        <div class="product-wishlist">♡</div>
+      </div>
+      <div class="product-name">Brass Aviator Goggles</div>
+      <div class="product-meta">
+        <span class="product-price">₹4,800</span>
+        <span class="product-sizes">Adjustable</span>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img-wrap">
+        <img src="logo.png" alt="Carnival Master Belt" style="object-position: 50% 80%;">
+        <span class="product-badge">Limited</span>
+        <div class="product-wishlist">♡</div>
+      </div>
+      <div class="product-name">Carnival Master Belt</div>
+      <div class="product-meta">
+        <span class="product-price">₹6,300</span>
+        <span class="product-sizes">32 · 34 · 36</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top: 3.5rem;">
+    <a href="#" class="btn-outline">View All 48 Pieces</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <span class="section-eyebrow">From Our Showmen</span>
+  <h2 class="section-title">Those Who Dared</h2>
+
+  <div class="testi-grid">
+    <div class="testi-card fade-up">
+      <span class="testi-quote-mark">"</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Wearing The Show Man to the festival was a transformative experience. People stopped to photograph me — and that coat did all the work.</p>
+      <div class="testi-name">Arjun Mehta</div>
+      <div class="testi-role">Performance Artist, Mumbai</div>
+    </div>
+    <div class="testi-card fade-up">
+      <span class="testi-quote-mark">"</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">I've worn luxury fashion from three continents. Nothing compares to the presence I feel in the Crimson Conductor — it's armour made beautiful.</p>
+      <div class="testi-name">Priya Krishnaswamy</div>
+      <div class="testi-role">Theatre Director, Bengaluru</div>
+    </div>
+    <div class="testi-card fade-up">
+      <span class="testi-quote-mark">"</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">The craftsmanship is extraordinary. Every button, every stitch speaks of intention. This is fashion as a manifesto.</p>
+      <div class="testi-name">Karan Oberoi</div>
+      <div class="testi-role">Costume Designer, Delhi</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter" id="newsletter">
+  <h2 class="newsletter-title">Join The Carnival</h2>
+  <p class="newsletter-sub">First access to new collections, exclusive invitations, and stories from the stage.</p>
+  <div class="newsletter-form">
+    <input type="email" class="newsletter-input" placeholder="Your email address">
+    <button class="newsletter-btn">Join</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="logo.png" alt="The Show Man">
+      <div class="footer-brand-name">The Show Man</div>
+      <p class="footer-brand-desc">Theatrical fashion for performers, dreamers, and those bold enough to command attention. Based in India. Worn everywhere.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-link" aria-label="Instagram">IG</a>
+        <a href="#" class="social-link" aria-label="Facebook">FB</a>
+        <a href="#" class="social-link" aria-label="Pinterest">PT</a>
+        <a href="#" class="social-link" aria-label="YouTube">YT</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Collections</div>
+      <ul class="footer-links">
+        <li><a href="#">Dark Carnival</a></li>
+        <li><a href="#">Shadow Ensemble</a></li>
+        <li><a href="#">Ceremonial Cloaks</a></li>
+        <li><a href="#">Stage Accessories</a></li>
+        <li><a href="#">Archive</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">Custom Orders</a></li>
+        <li><a href="#">Costume Hire</a></li>
+        <li><a href="#">Styling Consultation</a></li>
+        <li><a href="#">Alterations</a></li>
+        <li><a href="#">Gift Cards</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Support</div>
+      <ul class="footer-links">
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Shipping & Returns</a></li>
+        <li><a href="#">Care Instructions</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 The Show Man. All rights reserved.</div>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
